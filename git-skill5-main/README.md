@@ -1,7 +1,7 @@
 # Spring Autowiring Demo
 
 ## 📋 Overview
-Demonstrates Spring Autowiring using the `@Autowired` annotation with **user input functionality**. The application accepts student and course details at runtime using Scanner.
+Shows how Spring Autowiring works using the @Autowired annotation along with user input handling. The application dynamically takes student and course details at runtime through the Scanner class, instead of hardcoding values.
 
 ## 🎯 Concepts Covered
 - ✅ @Component annotation
@@ -71,18 +71,18 @@ src/main/resources
 ## 🎓 Key Concepts
 
 ### 1. **@Component Annotation**
-Marks the class as a Spring-managed bean. Spring automatically creates an instance.
+Marks a class as a Spring-managed bean so that it is automatically detected during component scanning. When Spring finds this annotation, it creates and manages an instance of the class in the IoC container. This removes the need for manual object creation and enables better lifecycle management.
 
 ### 2. **@Autowired Annotation**
-Tells Spring to inject the dependency automatically. No need to manually create objects.
+Indicates that a dependency should be automatically injected by Spring. It performs dependency injection by type, meaning Spring looks for a matching bean in the container and injects it. It can be used on fields, constructors, or setter methods, reducing boilerplate code and improving maintainability.
 
 ### 3. **Component Scanning**
-The XML configuration tells Spring to scan the `com.klu` package and find all classes with `@Component`.
+This is the process where Spring scans specified packages (like com.klu) to detect classes annotated with @Component (and related annotations like @Service, @Repository, @Controller). The configuration (XML or Java-based) tells Spring where to scan, and all detected classes are automatically registered as beans in the application context.
 
-### 4. **Dependency Injection Flow**
-1. Spring scans com.klu package
-2. Finds Course with @Component → creates Course bean
-3. Finds Student with @Component → creates Student bean
-4. Sees @Autowired in Student → injects Course bean
-5. Application gets fully configured Student object
+###4. **Dependency Injection Flow**
+Spring scans the com.klu package
+Detects Course class annotated with @Component → creates a Course bean
+Detects Student class annotated with @Component → creates a Student bean
+Encounters @Autowired inside Student → injects the Course bean into Student
+The application context provides a fully initialized Student object with its dependency (Course) injected
 
